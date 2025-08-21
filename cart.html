@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Cart</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header>
+    <div class="logo">MyStore</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="cart.html">Cart</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <div class="cart-container">
+    <h1 class="cart-title">Your Cart</h1>
+    <div class="product-grid" id="cart-items">
+      <!-- JavaScript will populate this -->
+    </div>
+  </div>
+
+  <!-- Payment Modal -->
+  <div id="paymentModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <h2>Select Payment Method</h2>
+      <p id="modal-product-name"></p>
+      <button class="payment-btn" onclick="processPayment('UPI')">Pay with UPI</button>
+      <button class="payment-btn" onclick="processPayment('Cash on Delivery')">Cash on Delivery</button>
+    </div>
+  </div>
+
+  <script>
+    const cartItems = JSON.parse(localStorage.getItem('cart')) || [];
+    const cartContainer = document.getElementById('cart-items');
+    let selectedProduct = '';
+
+    function renderCart() {
+      cartContainer.innerHTML = '';
+      cartItems.forEach((product, index) => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <img src="${product.image}" alt="${product.name}">
+          <h3>${product.name}</h3>
+          <p>Price: ₹${product.price}</p>
+          <p>Rating: ${product.rating} ⭐</p>
+          <div class="btn-group">
+            <button onclick="removeItem(${index})">Remove</button>
+            <button onclick="buyNow('${product.name}')">Buy Now</button>
+          </div>
+        `;
+        cartContainer.appendChild(card);
+      });
+    }
+
+    function removeItem(index) {
+      cartItems.splice(index, 1);
+      localStorage.setItem('cart', JSON.stringify(cartItems));
+      renderCart();
+    }
+
+    function buyNow(productName) {
+      selectedProduct = productName;
+      document.getElementById('modal-product-name').innerText = `Product: ${productName}`;
+      document.getElementById('paymentModal').style.display = 'block';
+    }
+
+    function closeModal() {
+      document.getElementById('paymentModal').style.display = 'none';
+    }
+
+    function processPayment(method) {
+      alert(`You chose ${method} for: ${selectedProduct}`);
+      closeModal();
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>

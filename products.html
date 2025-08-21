@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Products</title>
+  <link rel="stylesheet" href="styles.css" />
+  
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="cart.html">Cart</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <!-- Filter Controls -->
+  <section class="filters">
+    <input type="text" id="searchInput" placeholder="Search products..." />
+    <select id="categoryFilter">
+      <option value="All">All Categories</option>
+      <option value="electronics">Electronics</option>
+      <option value="fashion">Clothing</option>
+      <option value="home">Home</option>
+    </select>
+    <select id="sortBy">
+      <option value="">Sort By</option>
+      <option value="price">Price</option>
+      <option value="rating">Rating</option>
+    </select>
+  </section>
+
+  <!-- Product Grid -->
+  <main>
+    <div id="productList" class="product-grid">
+      <!-- Products will be rendered dynamically using products.js -->
+    </div>
+  </main>
+
+  <script src="js/products.js"></script>
+</body>
+</html>
